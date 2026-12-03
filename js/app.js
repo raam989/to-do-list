@@ -14,7 +14,7 @@ import { resizeImage } from "./image.js";
 import { initViewer, openViewer, closeViewer } from "./photo-viewer.js";
 import { applySavedSettings, initSettings, refreshSettings } from "./settings-view.js";
 import { initBackup, refreshBackup } from "./backup-view.js";
-import { registerServiceWorker, requestPersistence, initInstallPrompt } from "./pwa.js";
+import { registerServiceWorker, requestPersistence, initInstallPrompt, initUpdateCheck } from "./pwa.js";
 import { renderNotices } from "./notices.js";
 
 // Apply saved theme/language first, so the page never flashes in the wrong colors.
@@ -535,6 +535,7 @@ initBackup({
 
 registerServiceWorker();
 initInstallPrompt(() => renderNotices());
+initUpdateCheck(() => renderNotices());
 
 try {
   await tasks.loadTasks();

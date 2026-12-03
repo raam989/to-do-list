@@ -6,6 +6,61 @@ export function registerServiceWorker() {
   navigator.serviceWorker.register("./sw.js").catch((err) => console.error(err));
 }
 
+// --- Update check: tells the user when a new version has been released ---
+// The version is the CACHE name in sw.js, which is bumped with every release.
+// We remember the version the app started with, and check again when the app comes back
+// to the foreground (and every hour while it stays open).
+const VERSION_PATTERN = /const CACHE = "([^"]+)"/;
+const CHECK_EVERY = 60 * 60 * 1000;
+
+let loadedVersion = null;
+let updateAvailable = false;
+let updateDismissed = false;
+let onUpdate = () => {};
+
+async function fetchVersion() {
+  const response = await fetch("sw.js", { cache: "no-store" });
+  if (!response.ok) return null;
+  return (await response.text()).match(VERSION_PATTERN)?.[1] ?? null;
+}
+
+export async function checkForUpdate() {
+  if (!loadedVersion || updateAvailable || !navigator.onLine) return;
+  try {
+    const version = await fetchVersion();
+    if (version && version !== loadedVersion) {
+      updateAvailable = true;
+      onUpdate();
+    }
+  } catch {
+    // no network: try again next time
+  }
+}
+
+export function initUpdateCheck(handler) {
+  onUpdate = handler;
+  fetchVersion()
+    .then((version) => {
+      loadedVersion = version;
+    })
+    .catch(() => {});
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkForUpdate();
+  });
+  setInterval(() => {
+    if (document.visibilityState === "visible") checkForUpdate();
+  }, CHECK_EVERY);
+}
+
+// The notice is shown until the user updates or taps "Later" (then only in this session).
+export function shouldShowUpdate() {
+  return updateAvailable && !updateDismissed;
+}
+
+export function dismissUpdate() {
+  updateDismissed = true;
+}
+
 // Ask the browser not to clear our data on its own. Once per session.
 let persistAsked = false;
 

@@ -3,7 +3,7 @@
 import { t } from "./i18n.js";
 import * as tasks from "./tasks.js";
 import { getLastExport, getValue, setValue } from "./settings.js";
-import { isStandalone, isIOS, canPromptInstall, promptInstall } from "./pwa.js";
+import { isStandalone, isIOS, canPromptInstall, promptInstall, shouldShowUpdate, dismissUpdate } from "./pwa.js";
 import { exportNow } from "./backup-view.js";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -57,7 +57,19 @@ function dismissInstallTip() {
 export function renderNotices() {
   let item = null;
 
-  if (needsExportReminder()) {
+  // A new version comes first: reloading the page starts it (the data stays on the device).
+  if (shouldShowUpdate()) {
+    item = notice(t("updateAvailable"), [
+      { label: t("updateNow"), primary: true, onClick: () => location.reload() },
+      {
+        label: t("later"),
+        onClick: () => {
+          dismissUpdate();
+          renderNotices();
+        },
+      },
+    ]);
+  } else if (needsExportReminder()) {
     item = notice(t("exportReminder"), [
       {
         label: t("exportButton"),
