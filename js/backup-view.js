@@ -2,7 +2,7 @@
 
 import { t, formatDateTime } from "./i18n.js";
 import * as tasks from "./tasks.js";
-import { createBackup, backupToFile, saveFile, parseBackup, prepareImport } from "./backup.js";
+import { createBackupFile, saveFile, parseBackup, prepareImport } from "./backup.js";
 import { getLastExport, setLastExport } from "./settings.js";
 import { showToast } from "./toast.js";
 
@@ -29,7 +29,7 @@ export function refreshBackup() {
 export async function exportNow(button) {
   button.disabled = true;
   try {
-    const file = backupToFile(await createBackup());
+    const file = await createBackupFile();
     const saved = await saveFile(file);
     if (saved) {
       setLastExport(Date.now());

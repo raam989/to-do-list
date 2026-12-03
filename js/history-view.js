@@ -1,7 +1,7 @@
 // History page: restore or permanently delete deleted tasks.
 import { t } from "./i18n.js";
 import * as tasks from "./tasks.js";
-import { renderHistory } from "./ui.js";
+import { renderHistory, forgetPhotoUrl } from "./ui.js";
 import { showToast } from "./toast.js";
 
 const listEl = document.getElementById("history-list");
@@ -20,6 +20,8 @@ export function refreshHistory() {
 // Permanent delete: no confirmation dialog, an "Undo" toast instead.
 async function purgeWithUndo(ids, messageKey) {
   const removed = await tasks.purgeTasks(ids);
+  // Free the memory of the deleted photos' display URLs (undo creates new ones if needed).
+  removed.photos.forEach((photo) => forgetPhotoUrl(photo.id));
   refreshHistory();
   showToast(t(messageKey), t("undo"), async () => {
     try {

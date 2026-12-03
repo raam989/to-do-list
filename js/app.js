@@ -45,6 +45,7 @@ let searchQuery = "";
 
 // Redraws the main list from the current data.
 function refresh() {
+  commitOpenCard();
   const visible = tasks.getVisibleTasks();
   const searching = searchQuery.trim() !== "";
   const hideDone = getSettings().hideDone && !searching;
@@ -348,6 +349,18 @@ function flushNote(id) {
   if (note) saveNote(id, note.value);
 }
 
+// Saves what is typed in the open card (note and name) before the list is redrawn,
+// otherwise the redraw would put the old text back into the fields.
+function commitOpenCard() {
+  const card = openId && cardById(openId);
+  if (!card) return;
+  flushNote(openId);
+  const title = card.querySelector(".card-name")?.value.trim();
+  if (title && title !== tasks.getTask(openId)?.title) {
+    tasks.renameTask(openId, title).catch(showError);
+  }
+}
+
 function scheduleNoteSave(id, value) {
   clearTimeout(noteTimers.get(id));
   noteTimers.set(id, setTimeout(() => saveNote(id, value), 500));
@@ -425,7 +438,8 @@ async function autoPurge() {
   const ids = tasks.getExpiredDeletedIds(days);
   if (ids.length === 0) return;
   try {
-    await tasks.purgeTasks(ids);
+    const removed = await tasks.purgeTasks(ids);
+    removed.photos.forEach((photo) => forgetPhotoUrl(photo.id));
     if (currentView() === "history") refreshHistory();
   } catch (err) {
     showError(err);

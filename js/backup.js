@@ -34,12 +34,21 @@ function base64ToBlob(data, type) {
 
 // --- Export ---
 
-export async function createBackup() {
+function localDate(date = new Date()) {
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+// Builds the backup file piece by piece (one piece per task), so even with many photos
+// no single huge text has to fit in memory. The content is the same JSON as before:
+// { app, version, exportedAt, tasks: [...] }
+export async function createBackupFile() {
+  const header = { app: APP_ID, version: BACKUP_VERSION, exportedAt: new Date().toISOString() };
+  const parts = [`${JSON.stringify(header).slice(0, -1)},"tasks":[`];
   const tasks = await db.getAllTasks();
-  const exported = [];
-  for (const task of tasks) {
+  for (const [i, task] of tasks.entries()) {
     const photos = await db.getPhotos(task.photos || []);
-    exported.push({
+    const item = {
       ...task,
       photos: await Promise.all(
         photos.map(async (photo) => ({
@@ -51,18 +60,11 @@ export async function createBackup() {
           data: await blobToBase64(photo.blob),
         }))
       ),
-    });
+    };
+    parts.push(new Blob([(i > 0 ? "," : "") + JSON.stringify(item)]));
   }
-  return { app: APP_ID, version: BACKUP_VERSION, exportedAt: new Date().toISOString(), tasks: exported };
-}
-
-function localDate(date = new Date()) {
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
-
-export function backupToFile(backup) {
-  return new File([JSON.stringify(backup)], `todolist-${localDate()}.json`, { type: "application/json" });
+  parts.push("]}");
+  return new File(parts, `todolist-${localDate()}.json`, { type: "application/json" });
 }
 
 function download(file) {

@@ -23,8 +23,22 @@ function openDb() {
           db.createObjectStore(PHOTOS, { keyPath: "id" });
         }
       };
-      request.onsuccess = () => resolve(request.result);
-      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result;
+        // If the connection closes (iOS can drop it in the background), open a new one next time.
+        db.onclose = () => {
+          dbPromise = null;
+        };
+        db.onversionchange = () => {
+          db.close();
+          dbPromise = null;
+        };
+        resolve(db);
+      };
+      request.onerror = () => {
+        dbPromise = null; // try again next time instead of failing forever
+        reject(request.error);
+      };
     });
   }
   return dbPromise;
@@ -32,7 +46,7 @@ function openDb() {
 
 // Runs one transaction and resolves when everything is really saved.
 // `action` may return a function that computes the result at the end.
-async function run(stores, mode, action) {
+async function runOnce(stores, mode, action) {
   const db = await openDb();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(stores, mode);
@@ -41,6 +55,22 @@ async function run(stores, mode, action) {
     tx.onerror = () => reject(tx.error);
     tx.onabort = () => reject(tx.error);
   });
+}
+
+// Errors that mean the connection itself is broken (not the data).
+function isConnectionError(err) {
+  return err?.name === "InvalidStateError" || err?.name === "UnknownError";
+}
+
+// If the connection was lost, reconnect and try once more.
+async function run(stores, mode, action) {
+  try {
+    return await runOnce(stores, mode, action);
+  } catch (err) {
+    if (!isConnectionError(err)) throw err;
+    dbPromise = null;
+    return runOnce(stores, mode, action);
+  }
 }
 
 export function getAllTasks() {
