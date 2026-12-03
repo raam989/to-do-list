@@ -1,0 +1,1168 @@
+/* All colors come from CSS variables set by js/theme.js. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: var(--BG);
+  color: var(--TEXT);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* --- Layout: fixed header, scrolling list, fixed bottom bar --- */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  height: 100dvh;
+}
+
+/* Pages (main list, History, Settings): only one is visible at a time. */
+.view {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.view[hidden] {
+  display: none;
+}
+
+.column {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+}
+
+.app-header {
+  flex: none;
+  padding-top: calc(env(safe-area-inset-top) + 12px);
+  padding-bottom: 8px;
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 44px;
+}
+
+.header-row-back {
+  justify-content: flex-start;
+}
+
+.header-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.8;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+/* Search bar under the header */
+.search-bar {
+  display: flex;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.search-bar[hidden] {
+  display: none;
+}
+
+.search-bar .input {
+  flex: 1;
+  height: 44px;
+}
+
+.search-bar .btn {
+  height: 44px;
+}
+
+/* Text button in the header (History): icon + label in the accent color. */
+.header-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-right: -10px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  color: var(--ACCENT_TEXT);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.header-link svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Align the icon visually with the column edge while keeping the 44 px touch area. */
+.header-row > .header-btn:last-child {
+  margin-right: -12px;
+}
+.header-row-back > .header-btn:first-child {
+  margin-left: -12px;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.app-main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--SCROLL) transparent;
+}
+
+.app-main::-webkit-scrollbar {
+  width: 8px;
+}
+.app-main::-webkit-scrollbar-thumb {
+  background: var(--SCROLL);
+  border-radius: 4px;
+}
+.app-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-footer {
+  flex: none;
+  background: var(--BG);
+  border-top: 1px solid var(--BORDER);
+  padding-top: 10px;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 10px);
+}
+
+/* --- Controls --- */
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ACCENT);
+  outline-offset: 2px;
+}
+
+.btn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--BORDER);
+  background: var(--CONTROL);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-danger {
+  color: var(--DANGER);
+}
+
+.btn-danger-fill {
+  background: var(--DANGER);
+  border-color: var(--DANGER);
+  color: var(--PANEL);
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+/* Buttons are at least 44 px tall on touch screens. */
+@media (pointer: coarse) {
+  .btn {
+    height: 44px;
+  }
+}
+
+.btn-primary {
+  background: var(--ACCENT);
+  border-color: var(--ACCENT);
+  color: var(--ACCENT_FG);
+}
+
+.btn:disabled {
+  background: var(--DISABLED_BG);
+  border-color: var(--DISABLED_BG);
+  color: var(--DISABLED_FG);
+}
+
+.input {
+  height: 38px;
+  min-width: 0;
+  padding: 0 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--BORDER);
+  background: var(--CONTROL);
+  color: var(--TEXT);
+  font: inherit;
+  font-size: 16px; /* iOS zooms into inputs below 16 px */
+}
+
+.input::placeholder {
+  color: var(--GREY);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--ACCENT);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--ACCENT) 35%, transparent);
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--GREY);
+  text-decoration: none;
+}
+
+.icon-btn svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* --- Bottom bar: settings gear bottom-left + input row --- */
+
+.footer-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Settings link: gear + label, in the accent color like the History link.
+   Phones: small label under the icon (saves width for the input). Wider screens: label beside it. */
+.footer-link {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 44px;
+  min-height: 44px;
+  margin-left: -6px;
+  padding: 0 6px;
+  border-radius: var(--radius);
+  color: var(--ACCENT_TEXT);
+  font-size: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.footer-link svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 480px) {
+  .footer-link {
+    flex-direction: row;
+    gap: 6px;
+    margin-left: -10px;
+    padding: 0 10px;
+    font-size: inherit;
+  }
+  .footer-link svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.add-form {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.add-form .input {
+  flex: 1;
+  height: 44px;
+}
+
+.add-form .btn {
+  height: 44px;
+}
+
+/* --- Notice at the top of the list (backup reminder, install tip) --- */
+
+.notice {
+  margin-top: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--PANEL);
+  border: 1px solid var(--BORDER);
+  border-left: 3px solid var(--ACCENT);
+  border-radius: calc(var(--radius) + 4px);
+}
+
+.notice-text {
+  margin: 0;
+}
+
+.notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* --- List and cards --- */
+
+.group-title {
+  margin: 18px 4px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--GREY);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.group-count {
+  font-weight: 600;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* The arrow is pinned to the bottom-right corner, so it moves with the card's bottom edge.
+   No delete button on a closed card: swipe left on phones, or use Delete in the open card. */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr 44px;
+  grid-template-areas:
+    "check title ."
+    ".     date  ."
+    "body  body  body";
+  column-gap: 2px;
+  min-height: 72px;
+  padding: 0 0 0 4px;
+  touch-action: pan-y; /* vertical: the list scrolls; horizontal: the card can be swiped */
+  background: var(--PANEL);
+  border: 1px solid var(--BORDER);
+  border-radius: calc(var(--radius) + 4px);
+}
+
+/* Circle before the name (mark as done) */
+.card-check {
+  grid-area: check;
+  width: 40px;
+  height: 44px;
+  margin-top: 1px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+}
+
+.check-circle {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--GREY);
+  border-radius: 50%;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.check-circle svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--PANEL);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.card.is-done .check-circle {
+  background: var(--OK);
+  border-color: var(--OK);
+}
+
+.card.is-done .check-circle svg {
+  opacity: 1;
+}
+
+.card-title {
+  grid-area: title;
+  min-height: 44px;
+  padding: 12px 0 2px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.card-date {
+  grid-area: date;
+  padding-bottom: 12px;
+  font-size: 12px;
+  color: var(--GREY);
+}
+
+/* Date + indicators (note, photos) on the closed card */
+.card-meta {
+  grid-area: date;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding-bottom: 12px;
+  font-size: 12px;
+  color: var(--GREY);
+}
+
+.card-meta .card-date {
+  padding: 0;
+}
+
+.card-indicators {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-indicators:empty {
+  display: none;
+}
+
+.indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.indicator svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* While swiping */
+.card.is-swiping {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Links under the note */
+.note-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.note-links[hidden] {
+  display: none;
+}
+
+.note-link {
+  display: block;
+  padding: 6px 0;
+  color: var(--ACCENT_TEXT);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* "Done tasks" bar at the end of the list */
+.done-bar {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  color: var(--GREY);
+}
+
+.done-bar[hidden] {
+  display: none;
+}
+
+.done-bar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Short explanation under the buttons: what Hide / Show and Delete do */
+.done-bar-hint {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 12px;
+  color: var(--GREY);
+}
+
+.card-expand {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+}
+
+.card-expand svg {
+  transition: transform 0.15s ease;
+}
+
+/* Done card: recedes into the background (transparent background, faded name and date);
+   only the green circle stays vivid. When opened, the editor stays fully readable. */
+.card.is-done {
+  background: transparent;
+}
+
+.card.is-done .card-title {
+  text-decoration: line-through;
+  color: var(--GREY);
+  opacity: 0.7;
+}
+
+.card.is-done .card-meta {
+  opacity: 0.6;
+}
+
+/* Open card: the arrow points up. */
+.card.is-open .card-expand svg {
+  transform: rotate(180deg);
+}
+
+/* Wrapper of the editor; its height is animated on open/close. */
+.card-body-wrap {
+  grid-area: body;
+  padding-left: 10px;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 14px 0 0;
+  border-top: 1px solid var(--BORDER);
+}
+
+/* Bottom of the open card: Delete on the left, room for the arrow on the right. */
+.card-body-footer {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding-right: 52px;
+}
+
+.btn-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-with-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--GREY);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.field .input {
+  width: 100%;
+  height: 44px;
+}
+
+.field .textarea {
+  height: auto;
+  min-height: 80px;
+  padding: 10px 12px;
+  line-height: 1.4;
+  resize: none;
+  overflow: hidden;
+}
+
+/* --- Settings --- */
+
+.panel {
+  padding: 8px;
+  background: var(--PANEL);
+  border: 1px solid var(--BORDER);
+  border-radius: calc(var(--radius) + 4px);
+}
+
+.panel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.panel-text {
+  margin: 0;
+}
+
+.panel-note {
+  margin: 0;
+  font-size: 12px;
+  color: var(--GREY);
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.button-row .btn {
+  flex: 1;
+}
+
+/* Segmented control (Apple style) */
+.segmented {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--SEG_TRACK);
+  border-radius: var(--radius);
+}
+
+.seg-btn {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: max(var(--radius) - 2px, 2px);
+  background: transparent;
+  color: var(--TEXT);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.seg-btn[aria-checked="true"] {
+  background: var(--SEG_SEL);
+  font-weight: 700;
+}
+
+/* The theme picker may wrap into two rows on narrow screens. */
+.segmented[data-wrap] {
+  flex-wrap: wrap;
+}
+.segmented[data-wrap] .seg-btn {
+  flex: 1 0 auto;
+  min-width: 76px;
+}
+
+.seg-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+@media (pointer: coarse) {
+  .seg-btn {
+    height: 40px;
+  }
+}
+
+/* --- Photos in the open card --- */
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
+}
+
+.photo-tile {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--BORDER);
+  border-radius: var(--radius);
+  background: var(--CHIP);
+}
+
+.photo-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hide the "broken image" icon while the image is loading. */
+.photo-tile img:not([src]) {
+  visibility: hidden;
+}
+
+.photo-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--CONTROL);
+  color: var(--GREY);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.photo-add svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* --- Full-screen photo viewer --- */
+
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  background: var(--BG);
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    calc(env(safe-area-inset-bottom) + 16px)
+    env(safe-area-inset-left);
+}
+
+.viewer[hidden] {
+  display: none;
+}
+
+.viewer-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px;
+}
+
+.viewer-count {
+  color: var(--GREY);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.viewer-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none; /* zoom and drag are handled by our own code */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.viewer-bar svg {
+  width: 18px;
+  height: 18px;
+}
+
+.viewer-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center;
+  will-change: transform;
+  -webkit-user-drag: none;
+}
+
+/* Paging buttons on both sides (not needed on touch screens, where swiping pages) */
+.viewer-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: color-mix(in srgb, var(--PANEL) 80%, transparent);
+  color: var(--TEXT);
+}
+
+.viewer-nav[hidden] {
+  display: none;
+}
+
+.viewer-prev {
+  left: 8px;
+}
+
+.viewer-next {
+  right: 8px;
+}
+
+.viewer-nav svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (pointer: coarse) {
+  .viewer-nav {
+    display: none;
+  }
+}
+
+/* --- Confirmation dialog (import) --- */
+
+.dialog {
+  width: calc(100% - 32px);
+  max-width: 420px;
+  padding: 20px;
+  background: var(--PANEL);
+  color: var(--TEXT);
+  border: 1px solid var(--BORDER);
+  border-radius: calc(var(--radius) + 4px);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--BG) 70%, transparent);
+}
+
+.dialog-title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dialog-text {
+  margin: 0 0 20px;
+}
+
+.dialog-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* --- History card --- */
+
+.history-card {
+  grid-template-areas:
+    "title"
+    "date"
+    "actions";
+  grid-template-columns: 1fr;
+  padding: 0 14px 14px;
+}
+
+.card-text {
+  grid-area: title;
+  padding: 12px 0 2px;
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.history-card .card-date {
+  padding-bottom: 0;
+}
+
+.history-card.is-done .card-text {
+  text-decoration: line-through;
+  color: var(--GREY);
+}
+
+.card-actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#purge-all {
+  margin-top: 24px;
+}
+
+/* --- Toast: above the input row on the main list, at the bottom elsewhere --- */
+
+.toast {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 688px;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 2px 14px;
+  background: var(--PANEL);
+  color: var(--TEXT);
+  border: 1px solid var(--BORDER);
+  border-radius: calc(var(--radius) + 4px);
+  animation: toast-in 0.15s ease-out;
+}
+
+body[data-view="main"] .toast {
+  bottom: calc(env(safe-area-inset-bottom) + 75px);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+.toast-action {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ACCENT_TEXT);
+  font-weight: 700;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+}
+
+/* The main list column fills the scroll area, so the credit can sit at its bottom. */
+.app-main-fill {
+  display: flex;
+  flex-direction: column;
+}
+
+.column-fill {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.credit {
+  margin: auto 0 0;
+  padding-top: 20px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--GREY);
+  opacity: 0.8;
+  user-select: none;
+}
+
+/* Support (Ko-fi) at the end of Settings */
+.support {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.support-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 184px;
+  color: var(--TEXT);
+  text-decoration: none;
+  white-space: pre;
+}
+
+.support .credit {
+  margin: 0;
+  padding: 0;
+}
+
+.empty {
+  margin: 32px 4px;
+  text-align: center;
+  color: var(--GREY);
+}
+
+/* Error banner at the top of the screen. */
+.error {
+  position: fixed;
+  z-index: 20;
+  top: calc(env(safe-area-inset-top) + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 32px);
+  max-width: 688px;
+  margin: 0;
+  padding: 10px 14px;
+  background: var(--PANEL);
+  color: var(--DANGER);
+  border: 1px solid var(--DANGER);
+  border-radius: calc(var(--radius) + 4px);
+  text-align: center;
+}
+
+.error[hidden] {
+  display: none;
+}
+
+/* --- Mouse hover (only where there is a mouse) --- */
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    background: var(--CONTROL_HOVER);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--ACCENT_HOVER);
+    border-color: var(--ACCENT_HOVER);
+  }
+  .btn-danger-fill:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--DANGER) 88%, var(--TEXT));
+    border-color: color-mix(in srgb, var(--DANGER) 88%, var(--TEXT));
+  }
+  .seg-btn[aria-checked="false"]:hover {
+    background: var(--CONTROL_HOVER);
+  }
+  .header-link:hover,
+  .footer-link:hover {
+    background: var(--CONTROL_HOVER);
+  }
+  .header-btn:hover {
+    background: var(--CONTROL_HOVER);
+    color: var(--TEXT);
+  }
+  .photo-add:hover,
+  .viewer-bar .icon-btn:hover {
+    background: var(--CONTROL_HOVER);
+    color: var(--TEXT);
+  }
+  .viewer-nav:hover {
+    background: var(--CONTROL_HOVER);
+  }
+  .viewer-bar .viewer-delete:hover {
+    color: var(--DANGER);
+  }
+  .card-check:hover .check-circle {
+    border-color: var(--OK);
+  }
+  .card-expand:hover {
+    background: var(--CONTROL_HOVER);
+    color: var(--TEXT);
+  }
+  .support-btn:hover {
+    background: var(--CONTROL_HOVER);
+  }
+  .toast-action:hover {
+    background: var(--CONTROL_HOVER);
+  }
+}
+
+/* --- Desktop --- */
+
+@media (min-width: 768px) {
+  body {
+    font-size: 13px;
+  }
+  .app-header {
+    padding-top: calc(env(safe-area-inset-top) + 24px);
+  }
+  .card-title {
+    font-size: 15px;
+  }
+}
