@@ -27,7 +27,7 @@ A simple, fast to-do list web app for phones, tablets and desktop browsers. It i
   - Tap a photo to view it full screen, with zoom.
 - **Search** across task names and notes.
 - **Hide or clear done tasks** with one tap.
-- **Themes.** Five color themes (Indigo, Default, Orange, Red, Purple), each with light and dark mode. The app can also follow your system setting.
+- **Themes.** Five color themes (Default, Blue, Orange, Red, Purple), each with light and dark mode. The app can also follow your system setting.
 - **Languages:** English, Hungarian and German. The app picks your system language by default.
 - **Backup.** Export everything (tasks, notes and photos) into one file, and import it on another device. The app gently reminds you if you have not made a backup for a while.
 - **Works offline.** Once opened, the app works without an internet connection.
@@ -89,7 +89,7 @@ Egyszerű, gyors to-do lista webapp telefonra, tabletre és asztali böngészőb
   - A fotóra koppintva teljes képernyőn, nagyítva is megnézheted.
 - **Keresés** a feladatok nevében és jegyzeteiben.
 - **A kész feladatok elrejtése vagy törlése** egy koppintással.
-- **Témák.** Öt színtéma (Indigó, Alap, Narancs, Piros, Lila), mindegyik világos és sötét módban. Az app követheti a rendszer beállítását is.
+- **Témák.** Öt színtéma (Alap, Kék, Narancs, Piros, Lila), mindegyik világos és sötét módban. Az app követheti a rendszer beállítását is.
 - **Nyelvek:** magyar, angol és német. Alapból a rendszer nyelvét használja.
 - **Biztonsági mentés.** Mindent (feladatok, jegyzetek, fotók) egyetlen fájlba exportálhatsz, és egy másik eszközön importálhatod. Ha rég mentettél, az app finoman emlékeztet.
 - **Internet nélkül is működik.** Egyszeri megnyitás után offline is használható.

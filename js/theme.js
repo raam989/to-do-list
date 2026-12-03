@@ -2,7 +2,7 @@
 // No color is hard-coded in the CSS; everything comes from here.
 
 const NEUTRALS = {
-  // Indigo (default): taken from the first test version of the app (dark), plus a matching light variant.
+  // Default theme (key "IN", formerly "Indigo"): taken from the first test version of the app (dark), plus a matching light variant.
   "IN|dark": { BG: "#1e1e2e", PANEL: "#2a2a3c", BORDER: "#3a3a50", CONTROL: "#33334a", CONTROL_HOVER: "#40405a", TEXT: "#e6e6f0", GREY: "#8a8aa0", DANGER: "#ff6b81", DISABLED_BG: "#2f2f42", DISABLED_FG: "#6e6e85", SCROLL: "#4a4a62", CHIP: "#33334a", SEG_TRACK: "#222234", SEG_SEL: "#4a4a66", SIDEBAR: "#242436" },
   "IN|light": { BG: "#f3f2f9", PANEL: "#ffffff", BORDER: "#dcdae8", CONTROL: "#fbfbfe", CONTROL_HOVER: "#e9e7f3", TEXT: "#1e1e2e", GREY: "#67677d", DANGER: "#d70015", DISABLED_BG: "#e7e6ef", DISABLED_FG: "#a3a2b3", SCROLL: "#c3c2d2", CHIP: "#efeef6", SEG_TRACK: "#e5e3ef", SEG_SEL: "#fdfdff", SIDEBAR: "#eae9f2" },
   "PH|dark": { BG: "#1c1c1e", PANEL: "#2a2a2d", BORDER: "#3d3d41", CONTROL: "#38383c", CONTROL_HOVER: "#47474c", TEXT: "#f2f2f4", GREY: "#9d9da3", DANGER: "#ff6961", DISABLED_BG: "#313134", DISABLED_FG: "#737378", SCROLL: "#58585d", CHIP: "#35353a", SEG_TRACK: "#222225", SEG_SEL: "#5a5a60", SIDEBAR: "#232326" },

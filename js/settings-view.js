@@ -6,7 +6,7 @@ import { applyTheme, getAccent, STYLES, MODES } from "./theme.js";
 import { getSettings, updateSettings } from "./settings.js";
 import { APP_VERSION } from "./version.js";
 
-const STYLE_LABELS = { IN: "themeIndigo", "VD-mac": "themeDefault", PH: "themeOrange", YT: "themeRed", TV: "themePurple" };
+const STYLE_LABELS = { IN: "themeDefault", "VD-mac": "themeBlue", PH: "themeOrange", YT: "themeRed", TV: "themePurple" };
 const MODE_LABELS = { system: "modeSystem", light: "modeLight", dark: "modeDark" };
 
 let onLanguageChange = () => {};
