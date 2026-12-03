@@ -1074,6 +1074,11 @@ body[data-view="main"] .toast {
   padding: 0;
 }
 
+/* Version line sits right under the credit, as one small block. */
+.support .credit + .credit {
+  margin-top: -6px;
+}
+
 .empty {
   margin: 32px 4px;
   text-align: center;

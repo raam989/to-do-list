@@ -4,6 +4,7 @@
 import { t, setLanguage, getLanguage, LANGUAGE_NAMES } from "./i18n.js";
 import { applyTheme, getAccent, STYLES, MODES } from "./theme.js";
 import { getSettings, updateSettings } from "./settings.js";
+import { APP_VERSION } from "./version.js";
 
 const STYLE_LABELS = { IN: "themeIndigo", "VD-mac": "themeDefault", PH: "themeOrange", YT: "themeRed", TV: "themePurple" };
 const MODE_LABELS = { system: "modeSystem", light: "modeLight", dark: "modeDark" };
@@ -120,6 +121,7 @@ export function refreshSettings() {
     { value: "30", label: t("autoPurge30") },
   ]);
   refreshStorage();
+  document.getElementById("app-version").textContent = `v${APP_VERSION}`;
 }
 
 export function initSettings({ onLanguageChange: languageHandler, onAutoPurgeChange: purgeHandler }) {

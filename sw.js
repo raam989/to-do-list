@@ -2,7 +2,7 @@
 // Strategy: network first (updates show up immediately), cached copy when offline or slow.
 // When a file is added to the app, add it to FILES and bump the CACHE version.
 
-const CACHE = "todolist-v9";
+const CACHE = "todolist-v10";
 const NETWORK_TIMEOUT = 4000;
 
 const FILES = [
@@ -27,6 +27,7 @@ const FILES = [
   "js/theme.js",
   "js/toast.js",
   "js/ui.js",
+  "js/version.js",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-maskable-512.png",
